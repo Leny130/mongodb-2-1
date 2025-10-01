@@ -1,6 +1,34 @@
 # mongodb-2-1
 
-Что не получилось: версия mongodb v7.0.16-10 JavaScript engine не включить, пробовал изменить сонфиг, но монга не стартует с echo 'setParameter: javascriptEnabled=true' >> /etc/mongod.conf,  
+Что не получилось: версия mongodb v7.0.16-10 JavaScript engine не включить, пробовал изменить сонфиг, но монга не стартует с echo 'setParameter: javascriptEnabled=true' >> /etc/mongod.conf.
+
+Функции
+
+```
+var mapFunction = function() {
+    for (var i = 0; i < this.stock.length; i++) {
+        var stockItem = this.stock[i];
+        emit(stockItem.productId, stockItem.quantity);
+    }
+};
+
+var reduceFunction = function(key, values) {
+    return Array.sum(values);
+};
+
+db.warehouses.mapReduce(
+    mapFunction,
+    reduceFunction,
+    {
+        out: "product_totals",
+        query: {} // можно добавить фильтры при необходимости
+    }
+);
+
+// Просмотр результатов
+db.product_totals.find().sort({value: -1});
+
+```
 
 ```
 db.warehouses.aggregate([
