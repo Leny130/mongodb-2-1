@@ -25,9 +25,23 @@ db.warehouses.mapReduce(
     }
 );
 
+```
 // Просмотр результатов
 db.product_totals.find().sort({value: -1});
 
+[
+  { _id: 4, value: 225 },
+  { _id: 6, value: 125 },
+  { _id: 2, value: 58 },
+  { _id: 5, value: 55 },
+  { _id: 1, value: 45 },
+  { _id: 8, value: 37 },
+  { _id: 9, value: 28 },
+  { _id: 10, value: 25 },
+  { _id: 3, value: 13 },
+  { _id: 7, value: 6 }
+]
+```
 ```
 
 ```
